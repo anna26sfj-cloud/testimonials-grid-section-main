@@ -1,0 +1,129 @@
+/* Reset / base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  background: hsl(210, 46%, 95%);
+  color: hsl(217, 19%, 35%);
+}
+
+/* GRID */
+.container {
+  max-width: 1110px; /* jak w designie */
+  margin: 0 auto;
+  padding: 72px 24px; /* większy top spacing */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+/* CARD */
+.card {
+  padding: 24px 28px;
+  border-radius: 10px;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.header img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5); /* ring dla ciemnych kart */
+}
+
+/* TEXT */
+.header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.job {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.title {
+  margin: 16px 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+/* COLORS (dokładne z zadania) */
+.bg-purple {
+  background: hsl(263, 55%, 52%);
+  color: white;
+  position: relative; /* pod obraz quote */
+}
+
+/* obraz "quote" – kluczowy brak u Ciebie */
+.bg-purple::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 24px;
+  width: 104px;
+  height: 102px;
+  background: url("images/bg-pattern-quotation.svg") no-repeat center/contain;
+  opacity: 0.3;
+}
+
+.bg-gray {
+  background: hsl(217, 19%, 35%);
+  color: white;
+}
+
+.bg-dark {
+  background: hsl(219, 29%, 14%);
+  color: white;
+}
+
+.bg-white {
+  background: hsl(0, 0%, 100%);
+  color: hsl(217, 19%, 35%);
+}
+
+/* dla jasnych kart – brak białego obramowania avatara 
+.bg-white .header img {
+  border: none;
+}*/
+
+/* GRID PLACEMENT */
+.card-1 {
+  grid-column: 1 / 3;
+}
+.card-2 {
+  grid-column: 3 / 4;
+}
+.card-3 {
+  grid-column: 1 / 2;
+}
+.card-4 {
+  grid-column: 2 / 4;
+}
+.card-5 {
+  grid-column: 4 / 5;
+  grid-row: 1 / 3;
+}
